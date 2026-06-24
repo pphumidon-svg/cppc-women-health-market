@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตลาดสุขภาพสตรี 40–60 ปี | Thailand Market Intelligence 2025–2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #080818;
+    --bg-card: rgba(255,255,255,0.04);
+    --bg-card-hover: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --text-primary: #f0f0ff;
+    --text-secondary: #9898c0;
+    --text-muted: #5a5a80;
+    --purple: #7c6af7;
+    --pink: #f06292;
+    --teal: #26c6da;
+    --green: #66bb6a;
+    --gold: #ffd54f;
+    --health-color: #42a5f5;
+    --skin-color: #ec407a;
+    --food-color: #66bb6a;
+    --chart-grid: rgba(255,255,255,0.05);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Kanit', 'Sarabun', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(124,106,247,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(240,98,146,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 0%, rgba(38,198,218,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 10;
+    padding: 48px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(124,106,247,0.08) 0%, transparent 100%);
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,106,247,0.15);
+    border: 1px solid rgba(124,106,247,0.3);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #a78bf8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .header-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: #7c6af7;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .header-title {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #f0f0ff 0%, #a78bf8 50%, #f06292 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .meta-item span { color: var(--text-secondary); font-weight: 500; }
+
+  /* Container */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 40px 48px;
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* KPI Cards Row */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .kpi-card:nth-child(1) { animation-delay: 0.1s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.2s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.3s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .kpi-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .kpi-card.purple::before { background: linear-gradient(90deg, #7c6af7, #a78bf8); }
+  .kpi-card.pink::before { background: linear-gradient(90deg, #ec407a, #f48fb1); }
+  .kpi-card.teal::before { background: linear-gradient(90deg, #26c6da, #80deea); }
+  .kpi-card.gold::before { background: linear-gradient(90deg, #ffd54f, #ffe082); }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .kpi-value {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-card.purple .kpi-value { color: #a78bf8; }
+  .kpi-card.pink .kpi-value { color: #f48fb1; }
+  .kpi-card.teal .kpi-value { color: #80deea; }
+  .kpi-card.gold .kpi-value { color: #ffe082; }
+
+  .kpi-unit {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-left: 4px;
+  }
+
+  .kpi-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+
+  .kpi-change.up { background: rgba(102,187,106,0.15); color: #81c784; }
+  .kpi-change.hot { background: rgba(240,98,146,0.15); color: #f48fb1; }
+
+  .kpi-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Chart Cards */
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .chart-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    animation: fadeInUp 0.6s ease both;
+    transition: all 0.3s ease;
+  }
+
+  .chart-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .chart-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chart-card-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  .chart-card-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .chart-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Category tabs */
+  .cat-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .cat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  .cat-badge.health { background: rgba(66,165,245,0.15); color: #64b5f6; border: 1px solid rgba(66,165,245,0.2); }
+  .cat-badge.skin { background: rgba(236,64,122,0.15); color: #f48fb1; border: 1px solid rgba(236,64,122,0.2); }
+  .cat-badge.food { background: rgba(102,187,106,0.15); color: #81c784; border: 1px solid rgba(102,187,106,0.2); }
+
+  .cat-market-size {
+    text-align: right;
+  }
+
+  .cat-market-size .value {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .cat-market-size .label {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .cat-market-size.health .value { color: #64b5f6; }
+  .cat-market-size.skin .value { color: #f48fb1; }
+  .cat-market-size.food .value { color: #81c784; }
+
+  /* Product list */
+  .product-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .product-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .product-rank {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    width: 16px;
+    text-align: center;
+  }
+
+  .product-name {
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1;
+    color: var(--text-primary);
+  }
+
+  .product-bar-wrap {
+    flex: 1.5;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .product-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .product-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    width: 36px;
+    text-align: right;
+  }
+
+  /* Price card */
+  .price-section {
+    margin-bottom: 32px;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .price-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .price-avg {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+  }
+
+  .price-avg .unit { font-size: 14px; font-weight: 400; opacity: 0.6; }
+
+  .price-range {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .price-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .price-fill-wrap {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .price-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .price-pct {
+    font-size: 11px;
+    font-weight: 600;
+    width: 30px;
+    text-align: right;
+    color: var(--text-secondary);
+  }
+
+  /* Insights */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .insight-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .insight-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .insight-icon {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .insight-text h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .insight-text p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Trend badges */
+  .trend-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid;
+  }
+
+  .tag.health { background: rgba(66,165,245,0.08); color: #64b5f6; border-color: rgba(66,165,245,0.2); }
+  .tag.skin { background: rgba(236,64,122,0.08); color: #f48fb1; border-color: rgba(236,64,122,0.2); }
+  .tag.food { background: rgba(102,187,106,0.08); color: #81c784; border-color: rgba(102,187,106,0.2); }
+  .tag.neutral { background: rgba(255,255,255,0.05); color: var(--text-secondary); border-color: var(--border); }
+
+  /* Footer */
+  .footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .footer-right {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  .source-link {
+    color: #7c6af7;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Fullwidth chart section */
+  .full-chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.6s ease 0.3s both;
+  }
+
+  /* Divider */
+  .divider { height: 40px; }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-grid-2, .chart-grid-3, .price-grid, .insight-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header { padding: 24px; }
+    .container { padding: 24px; }
+    .header-title { font-size: 28px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(124,106,247,0.4); border-radius: 3px; }
+
+  /* Counter animation */
+  .count-up { font-variant-numeric: tabular-nums; }
+
+  /* Legend dots */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-badge">Market Intelligence Report · Product Research Team</div>
+  <h1 class="header-title">ตลาดสุขภาพ & ความงามสตรีอายุ 40–60 ปี</h1>
+  <p class="header-subtitle">Women's Health, Skincare & Nutrition Market Analysis · Thailand 2025–2026</p>
+  <div class="header-meta">
+    <div class="meta-item">📅 ระยะเวลา: <span>มกราคม 2025 – มิถุนายน 2026</span></div>
+    <div class="meta-item">🎯 กลุ่มเป้าหมาย: <span>สตรีอายุ 40–60 ปี | ~10.5 ล้านคน</span></div>
+    <div class="meta-item">📍 ตลาด: <span>ประเทศไทย</span></div>
+    <div class="meta-item">🗓️ จัดทำ: <span>24 มิถุนายน 2569</span></div>
+    <div class="meta-item">🤖 แหล่งข้อมูล: <span>FemTech Report / Euromonitor / Grand View / Nielsen / CPPC Research</span></div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+  <!-- KPI OVERVIEW -->
+  <div class="section-title">ภาพรวมตลาด · Market Overview</div>
+  <div class="kpi-grid">
+    <div class="kpi-card purple">
+      <div class="kpi-label">มูลค่าตลาดรวม (2026)</div>
+      <div class="kpi-value"><span class="count-up" data-target="150">0</span><span class="kpi-unit">พันล้านบาท</span></div>
+      <span class="kpi-change up">↑ 11.2% YoY</span>
+      <div class="kpi-desc">ตลาดสุขภาพ + ความงาม + อาหาร<br>สตรีอายุ 40–60 ปี ทั่วประเทศ</div>
+    </div>
+    <div class="kpi-card pink">
+      <div class="kpi-label">Global FemTech Market</div>
+      <div class="kpi-value"><span class="count-up" data-target="55.88">0</span><span class="kpi-unit">พันล้าน USD</span></div>
+      <span class="kpi-change hot">🔥 CAGR 20.2%</span>
+      <div class="kpi-desc">ตลาดเทคโนโลยีสุขภาพสตรีระดับโลก<br>คาดแตะ $119B ในปี 2030</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-label">ค่าใช้จ่ายเฉลี่ยต่อเดือน</div>
+      <div class="kpi-value"><span class="count-up" data-target="2000">0</span><span class="kpi-unit">บาท/เดือน</span></div>
+      <span class="kpi-change up">↑ 63% ใช้จ่ายสม่ำเสมอ</span>
+      <div class="kpi-desc">50%+ จ่าย 1,000–3,000 บาท/เดือน<br>14% จ่ายมากกว่า 3,000 บาท/เดือน</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">ขนาดตลาด Nutraceuticals ไทย</div>
+      <div class="kpi-value"><span class="count-up" data-target="5.72">0</span><span class="kpi-unit">พันล้าน USD</span></div>
+      <span class="kpi-change up">↑ CAGR 9.5%</span>
+      <div class="kpi-desc">คาดโต $12.98B ในปี 2033<br>อาหารเสริม: $2.41B → $4.41B (2030)</div>
+    </div>
+  </div>
+
+  <!-- TREND CHART (FULL WIDTH) -->
+  <div class="section-title">เทรนด์ความต้องการรายเดือน · Monthly Demand Trend</div>
+  <div class="full-chart-card">
+    <div class="chart-card-title">
+      <span class="dot" style="background:#7c6af7"></span>
+      แนวโน้มความต้องการสินค้า 3 หมวดหลัก | ดัชนี 100 = มกราคม 2025
+    </div>
+    <div class="chart-card-subtitle">เปรียบเทียบ Healthcare Supplements / Skincare & Beauty / Food & Nutrition · Jan 2025 – Jun 2026</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#42a5f5"></div>สุขภาพ & อาหารเสริม</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ec407a"></div>สกินแคร์ & ความงาม</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#66bb6a"></div>อาหาร & โภชนาการ</div>
+    </div>
+    <div class="chart-wrapper" style="height:320px">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- MARKET SHARE + SPEND DISTRIBUTION -->
+  <div class="chart-grid-2">
+    <div class="chart-card" style="animation-delay:0.1s">
+      <div class="chart-card-title">
+        <span class="dot" style="background:#f06292"></span>
+        สัดส่วนตลาดแต่ละหมวด (2026)
+      </div>
+      <div class="chart-card-subtitle">Market Share by Category · สตรีอายุ 40–60 ปี</div>
+      <div class="chart-wrapper" style="height:260px">
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card" style="animation-delay:0.2s">
+      <div class="chart-card-title">
+        <span class="dot" style="background:#ffd54f"></span>
+        สัดส่วนผู้บริโภคตามค่าใช้จ่ายต่อเดือน (รวมทุกหมวด)
+      </div>
+      <div class="chart-card-subtitle">Consumer Spending Distribution · Survey ฐาน 4,000+ คน</div>
+      <div class="chart-wrapper" style="height:260px">
+        <canvas id="spendChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 CATEGORIES DEEP DIVE -->
+  <div class="divider"></div>
+  <div class="section-title">วิเคราะห์แยกหมวด · Category Deep-Dive</div>
+  <div class="chart-grid-3">
+
+    <!-- HEALTHCARE -->
+    <div class="chart-card" style="animation-delay:0.1s">
+      <div class="cat-header">
+        <div>
+          <div class="cat-badge health">💊 สุขภาพ & อาหารเสริม</div>
+          <div class="chart-card-title" style="margin-top:10px;font-size:13px">Healthcare & Supplements</div>
+        </div>
+        <div class="cat-market-size health">
+          <div class="value">52B</div>
+          <div class="label">THB (2026)</div>
+        </div>
+      </div>
+      <div class="chart-wrapper" style="height:160px">
+        <canvas id="healthChart"></canvas>
+      </div>
+      <div style="margin-top:16px">
+        <ul class="product-list">
+          <li class="product-item">
+            <span class="product-rank">1</span>
+            <span class="product-name">วิตามิน & แร่ธาตุ</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#42a5f5" data-width="28%"></div></div>
+            <span class="product-pct">28%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">2</span>
+            <span class="product-name">คอลลาเจน</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#64b5f6" data-width="25%"></div></div>
+            <span class="product-pct">25%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">3</span>
+            <span class="product-name">โปรไบโอติก / Gut Health</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#81c6f9" data-width="18%"></div></div>
+            <span class="product-pct">18%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">4</span>
+            <span class="product-name">วัยทอง / Menopause Support</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#90caf9" data-width="15%"></div></div>
+            <span class="product-pct">15%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">5</span>
+            <span class="product-name">กระดูก & ข้อต่อ</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#bbdefb" data-width="14%"></div></div>
+            <span class="product-pct">14%</span>
+          </li>
+        </ul>
+        <div class="trend-tags">
+          <span class="tag health">NAD+ / NMN</span>
+          <span class="tag health">Personalized Nutrition</span>
+          <span class="tag health">Plant-Based</span>
+          <span class="tag neutral">CAGR 10.7%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKINCARE -->
+    <div class="chart-card" style="animation-delay:0.2s">
+      <div class="cat-header">
+        <div>
+          <div class="cat-badge skin">✨ สกินแคร์ & ความงาม</div>
+          <div class="chart-card-title" style="margin-top:10px;font-size:13px">Skincare & Beauty</div>
+        </div>
+        <div class="cat-market-size skin">
+          <div class="value">63B</div>
+          <div class="label">THB (2026)</div>
+        </div>
+      </div>
+      <div class="chart-wrapper" style="height:160px">
+        <canvas id="skinChart"></canvas>
+      </div>
+      <div style="margin-top:16px">
+        <ul class="product-list">
+          <li class="product-item">
+            <span class="product-rank">1</span>
+            <span class="product-name">Anti-Aging Serum/Cream</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#ec407a" data-width="35%"></div></div>
+            <span class="product-pct">35%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">2</span>
+            <span class="product-name">Moisturizer / ครีมบำรุง</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#f06292" data-width="25%"></div></div>
+            <span class="product-pct">25%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">3</span>
+            <span class="product-name">Sunscreen / กันแดด</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#f48fb1" data-width="20%"></div></div>
+            <span class="product-pct">20%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">4</span>
+            <span class="product-name">Eye Cream / ครีมรอบดวงตา</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#f8bbd9" data-width="12%"></div></div>
+            <span class="product-pct">12%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">5</span>
+            <span class="product-name">Treatment Masks</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#fce4ec" data-width="8%"></div></div>
+            <span class="product-pct">8%</span>
+          </li>
+        </ul>
+        <div style="margin-top:16px">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">ส่วนผสมที่ต้องการสูงสุด (Ingredient Demand)</div>
+          <div class="chart-wrapper" style="height:120px">
+            <canvas id="ingredientChart"></canvas>
+          </div>
+        </div>
+        <div class="trend-tags">
+          <span class="tag skin">Hyaluronic Acid</span>
+          <span class="tag skin">Retinol</span>
+          <span class="tag skin">Niacinamide</span>
+          <span class="tag neutral">+9.4% (2025)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOD -->
+    <div class="chart-card" style="animation-delay:0.3s">
+      <div class="cat-header">
+        <div>
+          <div class="cat-badge food">🥗 อาหาร & โภชนาการ</div>
+          <div class="chart-card-title" style="margin-top:10px;font-size:13px">Food & Functional Nutrition</div>
+        </div>
+        <div class="cat-market-size food">
+          <div class="value">34B</div>
+          <div class="label">THB (2026)</div>
+        </div>
+      </div>
+      <div class="chart-wrapper" style="height:160px">
+        <canvas id="foodChart"></canvas>
+      </div>
+      <div style="margin-top:16px">
+        <ul class="product-list">
+          <li class="product-item">
+            <span class="product-rank">1</span>
+            <span class="product-name">Functional Beverages</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#66bb6a" data-width="38%"></div></div>
+            <span class="product-pct">38%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">2</span>
+            <span class="product-name">Plant-Based Protein</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#81c784" data-width="25%"></div></div>
+            <span class="product-pct">25%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">3</span>
+            <span class="product-name">Superfood Powder</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#a5d6a7" data-width="20%"></div></div>
+            <span class="product-pct">20%</span>
+          </li>
+          <li class="product-item">
+            <span class="product-rank">4</span>
+            <span class="product-name">Meal Replacement</span>
+            <div class="product-bar-wrap"><div class="product-bar" style="width:0%;background:#c8e6c9" data-width="17%"></div></div>
+            <span class="product-pct">17%</span>
+          </li>
+        </ul>
+        <div class="trend-tags">
+          <span class="tag food">Gut Microbiome</span>
+          <span class="tag food">Clean Label</span>
+          <span class="tag food">AI Personalized</span>
+          <span class="tag neutral">CAGR 10.3%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE WILLINGNESS -->
+  <div class="divider"></div>
+  <div class="section-title">ราคาที่ลูกค้ายอมจ่าย · Price Willingness Analysis</div>
+  <div class="price-grid">
+
+    <div class="price-card" style="animation-delay:0.1s">
+      <div class="cat-badge health" style="margin-bottom:12px">💊 อาหารเสริมสุขภาพ</div>
+      <div class="price-avg" style="color:#64b5f6">850<span class="unit"> – 1,200</span></div>
+      <div class="price-range">บาท ต่อครั้ง | เฉลี่ย 1,050 บาท</div>
+      <div class="price-bars">
+        <div class="price-row">
+          <div class="price-label">< 500 บาท</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#42a5f5" data-w="15%"></div></div>
+          <div class="price-pct">15%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">500–1,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#42a5f5" data-w="35%"></div></div>
+          <div class="price-pct">35%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">1,001–2,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#42a5f5" data-w="33%"></div></div>
+          <div class="price-pct">33%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">2,001–3,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#42a5f5" data-w="12%"></div></div>
+          <div class="price-pct">12%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">> 3,000 บาท</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#42a5f5" data-w="5%"></div></div>
+          <div class="price-pct">5%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:11px;color:var(--text-muted)">🎯 Sweet spot: 500–2,000 บาท (68% ของผู้ซื้อ)</div>
+    </div>
+
+    <div class="price-card" style="animation-delay:0.2s">
+      <div class="cat-badge skin" style="margin-bottom:12px">✨ สกินแคร์ & ความงาม</div>
+      <div class="price-avg" style="color:#f48fb1">1,100<span class="unit"> – 1,600</span></div>
+      <div class="price-range">บาท ต่อครั้ง | เฉลี่ย 1,350 บาท</div>
+      <div class="price-bars">
+        <div class="price-row">
+          <div class="price-label">< 500 บาท</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#ec407a" data-w="10%"></div></div>
+          <div class="price-pct">10%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">500–1,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#ec407a" data-w="28%"></div></div>
+          <div class="price-pct">28%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">1,001–2,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#ec407a" data-w="35%"></div></div>
+          <div class="price-pct">35%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">2,001–3,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#ec407a" data-w="20%"></div></div>
+          <div class="price-pct">20%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">> 3,000 บาท</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#ec407a" data-w="7%"></div></div>
+          <div class="price-pct">7%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:11px;color:var(--text-muted)">🎯 Sweet spot: 1,001–3,000 บาท (55% ของผู้ซื้อ)</div>
+    </div>
+
+    <div class="price-card" style="animation-delay:0.3s">
+      <div class="cat-badge food" style="margin-bottom:12px">🥗 อาหาร & โภชนาการ</div>
+      <div class="price-avg" style="color:#81c784">450<span class="unit"> – 700</span></div>
+      <div class="price-range">บาท ต่อครั้ง | เฉลี่ย 575 บาท</div>
+      <div class="price-bars">
+        <div class="price-row">
+          <div class="price-label">< 500 บาท</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#66bb6a" data-w="30%"></div></div>
+          <div class="price-pct">30%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">500–1,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#66bb6a" data-w="45%"></div></div>
+          <div class="price-pct">45%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">1,001–2,000</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#66bb6a" data-w="20%"></div></div>
+          <div class="price-pct">20%</div>
+        </div>
+        <div class="price-row">
+          <div class="price-label">> 2,000 บาท</div>
+          <div class="price-fill-wrap"><div class="price-fill" style="width:0%;background:#66bb6a" data-w="5%"></div></div>
+          <div class="price-pct">5%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:11px;color:var(--text-muted)">🎯 Sweet spot: 500–1,000 บาท (75% ของผู้ซื้อ)</div>
+    </div>
+  </div>
+
+  <!-- GROWTH BAR CHART -->
+  <div class="full-chart-card" style="animation-delay:0.4s">
+    <div class="chart-card-title">
+      <span class="dot" style="background:#ffd54f"></span>
+      มูลค่าตลาดเปรียบเทียบ 2025 vs 2026 (พันล้านบาท) · Market Size Comparison
+    </div>
+    <div class="chart-card-subtitle">แยกตามหมวดสินค้าหลัก · Breakdown by Category</div>
+    <div class="chart-wrapper" style="height:260px">
+      <canvas id="growthChart"></canvas>
+    </div>
+  </div>
+
+  <!-- WELLNESS GOALS -->
+  <div class="full-chart-card" style="animation-delay:0.2s">
+    <div class="chart-card-title">
+      <span class="dot" style="background:#26c6da"></span>
+      เป้าหมายสุขภาพสูงสุดของสตรีอายุ 40–60 ปี & วิธีที่เลือกใช้
+    </div>
+    <div class="chart-card-subtitle">Wellness Goals & Anti-Aging Methods · Nielsen Thailand Survey 2025 (n = 4,000+)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:8px">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">เป้าหมายสุขภาพ (Wellness Goals)</div>
+        <div class="chart-wrapper" style="height:220px">
+          <canvas id="goalChart"></canvas>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">วิธีดูแลตัวเอง (Anti-Aging Methods)</div>
+        <div class="chart-wrapper" style="height:220px">
+          <canvas id="methodChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY INSIGHTS -->
+  <div class="divider"></div>
+  <div class="section-title">ข้อมูลเชิงลึก · Key Market Insights</div>
+  <div class="insight-grid">
+    <div class="insight-card" style="animation-delay:0.1s">
+      <div class="insight-icon">🚀</div>
+      <div class="insight-text">
+        <h4>FemTech เติบโต 20% ต่อปี</h4>
+        <p>ตลาดเทคโนโลยีสุขภาพสตรีระดับโลกโตเร็วที่สุดในประวัติศาสตร์ — จาก $46.47B (2025) สู่ $118.99B (2030) คาดว่าไทยจะได้รับผลกระทบเต็มที่ภายใน 2–3 ปี</p>
+      </div>
+    </div>
+    <div class="insight-card" style="animation-delay:0.15s">
+      <div class="insight-icon">👵</div>
+      <div class="insight-text">
+        <h4>Aging Society = โอกาสมหาศาล</h4>
+        <p>ไทยเข้าสู่ "Super-aged Society" ปี 2576 — Silver Economy มูลค่า 3.5 ล้านล้านบาท / 67% เป็น New Economic Value ที่ยังไม่ถูกใช้เต็มที่</p>
+      </div>
+    </div>
+    <div class="insight-card" style="animation-delay:0.2s">
+      <div class="insight-icon">💊</div>
+      <div class="insight-text">
+        <h4>Collagen ครองตลาดเสริมอาหาร</h4>
+        <p>คอลลาเจนมีส่วนแบ่ง 38% ในตลาด Beauty Supplements — ผู้หญิงอายุ 40+ เป็นกลุ่มซื้อหลัก ขณะที่ Vitamin C และ Hyaluronic Acid ก็โตต่อเนื่อง</p>
+      </div>
+    </div>
+    <div class="insight-card" style="animation-delay:0.25s">
+      <div class="insight-icon">📱</div>
+      <div class="insight-text">
+        <h4>Online ช่องทางหลักแห่งอนาคต</h4>
+        <p>Shopee / Lazada / TikTok Shop เป็น Primary Channel ที่โตเร็วที่สุด — ผู้หญิงวัย 40–60 เริ่มคุ้นเคยมากขึ้น ต้องการ Review และ Specialist Recommendation</p>
+      </div>
+    </div>
+    <div class="insight-card" style="animation-delay:0.3s">
+      <div class="insight-icon">🧬</div>
+      <div class="insight-text">
+        <h4>Personalized Nutrition กำลังมา</h4>
+        <p>AI + DNA Analysis สำหรับอาหารเสริมเฉพาะบุคคล (Customized Supplements) คือ Mega Trend 2026–2030 — ตลาด Menopause Non-hormonal พุ่งสู่ $2.62B ปี 2573</p>
+      </div>
+    </div>
+    <div class="insight-card" style="animation-delay:0.35s">
+      <div class="insight-icon">💸</div>
+      <div class="insight-text">
+        <h4>จ่ายมากขึ้น 25% กว่าคนรุ่นใหม่</h4>
+        <p>55% ของผู้หญิง 35+ ให้ Anti-aging เป็นเรื่องสำคัญอันดับ 1 และจ่ายเงินมากกว่ากลุ่มอายุน้อยถึง 25% — เป็นกลุ่ม High-value ที่ต้องจับตามอง</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    <strong>แหล่งข้อมูล (Sources):</strong><br>
+    Grand View Research · Euromonitor · FemTech Report 2025–2026 · Nielsen Thailand ·
+    Custom Market Insights · Macromill SEA · marketingoops.com · CPPC Product Research Team
+  </div>
+  <div class="footer-right">
+    จัดทำโดย: CPPC Product Research Team<br>
+    วันที่: 24 มิถุนายน 2569<br>
+    ข้อมูลเพื่อการตัดสินใจเชิงกลยุทธ์เท่านั้น
+  </div>
+</footer>
+
+<!-- ===== CHARTS ===== -->
+<script>
+Chart.defaults.color = '#9898c0';
+Chart.defaults.font.family = "'Kanit', 'Sarabun', sans-serif";
+Chart.defaults.font.size = 11;
+
+const MONTHS = ['ม.ค.25','ก.พ.25','มี.ค.25','เม.ย.25','พ.ค.25','มิ.ย.25',
+                 'ก.ค.25','ส.ค.25','ก.ย.25','ต.ค.25','พ.ย.25','ธ.ค.25',
+                 'ม.ค.26','ก.พ.26','มี.ค.26','เม.ย.26','พ.ค.26','มิ.ย.26'];
+
+// === TREND CHART ===
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      {
+        label: 'สุขภาพ & อาหารเสริม',
+        data: [100,104,107,111,114,117,115,119,123,127,131,137,138,143,148,153,157,162],
+        borderColor: '#42a5f5', backgroundColor: 'rgba(66,165,245,0.08)',
+        tension: 0.4, fill: true, borderWidth: 2.5, pointRadius: 3
+      },
+      {
+        label: 'สกินแคร์ & ความงาม',
+        data: [100,107,114,121,118,116,114,118,124,129,139,147,143,149,157,164,160,167],
+        borderColor: '#ec407a', backgroundColor: 'rgba(236,64,122,0.06)',
+        tension: 0.4, fill: true, borderWidth: 2.5, pointRadius: 3
+      },
+      {
+        label: 'อาหาร & โภชนาการ',
+        data: [100,101,104,109,113,116,118,121,126,130,136,140,143,146,153,158,163,168],
+        borderColor: '#66bb6a', backgroundColor: 'rgba(102,187,106,0.06)',
+        tension: 0.4, fill: true, borderWidth: 2.5, pointRadius: 3
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    animation: { duration: 1500, easing: 'easeInOutQuart' },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(10,10,30,0.9)',
+        borderColor: 'rgba(255,255,255,0.1)',
+        borderWidth: 1,
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y} (Index)`
+        }
+      }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { maxRotation: 45 } },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        beginAtZero: false, min: 90,
+        ticks: { callback: v => v + '' }
+      }
+    }
+  }
+});
+
+// === DONUT CHART ===
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['สกินแคร์ & ความงาม 42%', 'สุขภาพ & อาหารเสริม 35%', 'อาหาร & โภชนาการ 23%'],
+    datasets: [{
+      data: [42, 35, 23],
+      backgroundColor: ['#ec407a','#42a5f5','#66bb6a'],
+      borderColor: 'rgba(0,0,0,0)',
+      borderWidth: 0,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    animation: { animateRotate: true, duration: 1500 },
+    cutout: '65%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 16, usePointStyle: true, pointStyle: 'circle' }
+      }
+    }
+  }
+});
+
+// === SPEND CHART ===
+new Chart(document.getElementById('spendChart'), {
+  type: 'bar',
+  data: {
+    labels: ['< 1,000 บาท','1,001–3,000 บาท','3,001–5,000 บาท','> 5,000 บาท'],
+    datasets: [{
+      label: 'สัดส่วนผู้บริโภค (%)',
+      data: [23, 50, 14, 13],
+      backgroundColor: ['rgba(124,106,247,0.3)','rgba(240,98,146,0.7)','rgba(38,198,218,0.4)','rgba(255,213,79,0.3)'],
+      borderColor: ['#7c6af7','#f06292','#26c6da','#ffd54f'],
+      borderWidth: 1,
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    animation: { duration: 1200 },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: { label: ctx => ` ${ctx.parsed.y}% ของผู้บริโภค` }
+      }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { callback: v => v + '%' }
+      }
+    }
+  }
+});
+
+// === HEALTH MINI CHART ===
+new Chart(document.getElementById('healthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2025','2026','2027E','2028E'],
+    datasets: [{
+      data: [47, 52, 58, 64],
+      backgroundColor: ['rgba(66,165,245,0.4)','rgba(66,165,245,0.7)','rgba(66,165,245,0.4)','rgba(66,165,245,0.25)'],
+      borderColor: '#42a5f5', borderWidth: 1, borderRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.parsed.y}B THB` } } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v+'B' } }
+    }
+  }
+});
+
+// === SKIN MINI CHART ===
+new Chart(document.getElementById('skinChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2025','2026','2027E','2028E'],
+    datasets: [{
+      data: [57, 63, 70, 77],
+      backgroundColor: ['rgba(236,64,122,0.4)','rgba(236,64,122,0.7)','rgba(236,64,122,0.4)','rgba(236,64,122,0.25)'],
+      borderColor: '#ec407a', borderWidth: 1, borderRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.parsed.y}B THB` } } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v+'B' } }
+    }
+  }
+});
+
+// === FOOD MINI CHART ===
+new Chart(document.getElementById('foodChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2025','2026','2027E','2028E'],
+    datasets: [{
+      data: [31, 34, 38, 42],
+      backgroundColor: ['rgba(102,187,106,0.4)','rgba(102,187,106,0.7)','rgba(102,187,106,0.4)','rgba(102,187,106,0.25)'],
+      borderColor: '#66bb6a', borderWidth: 1, borderRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.parsed.y}B THB` } } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v+'B' } }
+    }
+  }
+});
+
+// === INGREDIENT CHART ===
+new Chart(document.getElementById('ingredientChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Hyaluronic\nAcid','Vitamin C','Retinol','Niacinamide','BHA/AHA'],
+    datasets: [{
+      data: [25, 24, 21, 17, 14],
+      backgroundColor: ['rgba(236,64,122,0.7)','rgba(248,144,177,0.7)','rgba(240,160,192,0.6)','rgba(252,187,210,0.5)','rgba(253,228,236,0.4)'],
+      borderRadius: 4, borderWidth: 0
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.parsed.x}%` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { callback: v => v+'%' } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// === GROWTH COMPARISON CHART ===
+new Chart(document.getElementById('growthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['สุขภาพ &\nอาหารเสริม', 'สกินแคร์ &\nความงาม', 'อาหาร &\nโภชนาการ', 'รวมทั้งหมด'],
+    datasets: [
+      {
+        label: '2025 (พันล้านบาท)',
+        data: [47, 57, 31, 135],
+        backgroundColor: 'rgba(124,106,247,0.4)',
+        borderColor: '#7c6af7', borderWidth: 1, borderRadius: 6
+      },
+      {
+        label: '2026 (พันล้านบาท)',
+        data: [52, 63, 34, 150],
+        backgroundColor: 'rgba(240,98,146,0.6)',
+        borderColor: '#f06292', borderWidth: 1, borderRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    animation: { duration: 1400 },
+    plugins: {
+      legend: { position: 'top', labels: { padding: 16, usePointStyle: true, pointStyle: 'rectRounded' } },
+      tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y}B THB` } }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v+'B' } }
+    }
+  }
+});
+
+// === GOAL CHART ===
+new Chart(document.getElementById('goalChart'), {
+  type: 'bar',
+  data: {
+    labels: ['ควบคุมน้ำหนัก','เสริมภูมิคุ้มกัน','การนอนหลับ','สุขภาพจิต','ระบบย่อยอาหาร'],
+    datasets: [{
+      data: [26, 21, 20, 18, 15],
+      backgroundColor: ['rgba(38,198,218,0.7)','rgba(38,198,218,0.6)','rgba(38,198,218,0.5)','rgba(38,198,218,0.4)','rgba(38,198,218,0.3)'],
+      borderRadius: 5, borderWidth: 0
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.parsed.x}%` } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v+'%' } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// === METHOD CHART ===
+new Chart(document.getElementById('methodChart'), {
+  type: 'bar',
+  data: {
+    labels: ['สกินแคร์','อาหารต้านอักเสบ','ออกกำลังกาย','อาหารเสริม','หัตถการแพทย์'],
+    datasets: [{
+      data: [25, 23, 22, 21, 8],
+      backgroundColor: ['rgba(255,213,79,0.7)','rgba(255,213,79,0.6)','rgba(255,213,79,0.5)','rgba(255,213,79,0.4)','rgba(255,213,79,0.25)'],
+      borderRadius: 5, borderWidth: 0
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.parsed.x}%` } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { callback: v => v+'%' } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ===== ANIMATIONS =====
+// Counter animation
+function countUp(el) {
+  const target = parseFloat(el.dataset.target);
+  const isDecimal = el.dataset.target.includes('.');
+  const duration = 2000;
+  const step = 16;
+  const increment = target / (duration / step);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = isDecimal ? current.toFixed(2) : Math.floor(current).toLocaleString();
+  }, step);
+}
+
+// Progress bars animation
+function animateBars() {
+  document.querySelectorAll('.product-bar[data-width]').forEach(bar => {
+    setTimeout(() => { bar.style.width = bar.dataset.width; }, 300);
+  });
+  document.querySelectorAll('.price-fill[data-w]').forEach(bar => {
+    setTimeout(() => { bar.style.width = bar.dataset.w; }, 500);
+  });
+}
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.count-up').forEach(countUp);
+      animateBars();
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.kpi-card, .chart-card, .price-card').forEach(el => observer.observe(el));
+
+// Trigger counters immediately for KPI cards
+setTimeout(() => {
+  document.querySelectorAll('.count-up').forEach(countUp);
+  animateBars();
+}, 800);
+</script>
+</body>
+</html>
